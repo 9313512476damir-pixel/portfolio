@@ -1,0 +1,82 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>КОНТУР • Барбершоп</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f6f1e7;color:#201f1b;font:17px Arial}header,section,footer{margin:auto;width:min(90%,1180px)}header,footer,article{display:flex;align-items:center;justify-content:space-between;padding:22px 0}strong{font-size:26px;letter-spacing:-2px}a{color:inherit}main{display:grid;grid-template-columns:55% 45%;background:#1b211e;color:#fff8e9}aside{padding:7vw 5vw}h1{font:bold clamp(48px,7vw,118px)/.93 Arial;letter-spacing:-.07em;margin:28px 0}small{font:13px monospace;letter-spacing:2px}p{line-height:1.55}button{background:#ff602f;padding:17px 22px;border:none;font:bold 16px Arial;color:#171915;cursor:pointer}button:hover{background:#ff875d}figure{position:relative;margin:0;overflow:hidden;background:radial-gradient(circle,#ffa26f,#ed4920);display:grid;place-items:center;min-height:320px}figure:before{content:'';position:absolute;width:74%;aspect-ratio:1;border:1px solid #ffce99;border-radius:50%;box-shadow:0 0 0 24px #ffffff18,0 0 0 48px #ffffff12}i{height:65%;aspect-ratio:1/3;transform:rotate(22deg);background:linear-gradient(90deg,#0007,transparent 25%,#fff5 35%,transparent 50%,#0007),repeating-linear-gradient(-40deg,#eee7d2 0 8%,#1b211e 8% 16%,#eee7d2 16% 24%,#de431e 24% 32%);box-shadow:22px 20px 25px #71200666}i:before,i:after{content:'';position:absolute;left:-9%;width:118%;height:19%;top:-13%;background:linear-gradient(90deg,#111,#646862 30%,#222822 65%,#111);border-radius:100% 100% 8% 8%;border-bottom:6px solid #e8ddbd}i:after{top:94%;transform:rotate(180deg)}h2{font-size:clamp(32px,4vw,62px);letter-spacing:-.055em;margin:44px 0 24px}article,footer{border-top:1px solid #aaa79f;gap:12px}article b{flex:1;font-size:clamp(18px,2vw,28px)}article button{padding:9px 14px}footer{margin-top:42px;font-size:14px}dialog{border:none;background:#f6f1e7;width:min(440px,94%);padding:26px}dialog::backdrop{background:#101612bc}select,input{display:block;width:100%;padding:12px;font:inherit;margin:7px 0 16px;background:white;border:1px solid #aaa}#closeBtn{float:right;padding:6px 12px}output{display:block;margin-top:18px;line-height:1.5}@media(max-width:680px){main{grid-template-columns:1fr}figure{min-height:230px}aside{padding:36px 5%}article{flex-wrap:wrap}article b{flex-basis:100%}footer{display:block}}
+</style>
+<header><strong>КОНТУР</strong><a href="#prices">Услуги и цены ↓</a></header>
+<main><aside><small>БАРБЕРШОП / МОСКВА</small><h1>Стрижка<br>по делу.</h1><p>Подберём форму под твои волосы и покажем, как повторить укладку дома.</p><button onclick="book(0)">Выбрать время ↗</button></aside><figure aria-label="Полосатый фонарь барбершопа"><i></i></figure></main>
+<section id="prices"><h2>Услуги и цены</h2></section>
+<footer>КОНТУР · Ежедневно с 10 до 21 <p>Демо для портфолио · Салон вымышленный</p></footer>
+<dialog id="modal"><button id="closeBtn" aria-label="Закрыть" onclick="modal.close()">×</button><h2>Выбор времени</h2><p>Время московское. Демо. Время условное, бронь не создаётся.</p><form id="booking"><label>Услуга<select id="service"></select></label><div id="days"></div><details><summary>Другая дата</summary><input aria-label="Другая дата" type=date id="day"></details><output id="result" aria-live="polite"></output></form></dialog>
+<style>dialog{width:min(540px,95vw);padding:20px;max-height:90dvh}dialog h2{font-size:30px;margin:6px 0}dialog p,summary{font-size:14px}summary{cursor:pointer}h3{font-size:17px;margin:18px 0 9px}.times{display:grid;grid-template-columns:repeat(auto-fit,minmax(65px,1fr));gap:6px;margin-bottom:16px}.times button{padding:11px 3px;border:1px solid #ccc6bc;background:transparent;border-radius:6px;font-size:15px}.times button:hover{border-color:#f65b23}.times button[aria-pressed=true]{background:#ff602f;border-color:#ff602f}output:not(:empty){position:sticky;bottom:0;background:#1b211e;color:white;padding:12px;font-size:15px}
+#modal {
+    color: #000;
+    color-scheme: light;
+}
+#modal h2, #modal h3, #modal p, #modal label, #modal summary,
+#modal button, #modal select, #modal option, #modal input {
+    color: #000;
+}
+#modal select, #modal input, #modal option {
+    background-color: #fff;
+    color-scheme: light;
+}
+#modal input[type="date"] {
+    -webkit-text-fill-color: #000;
+}
+#modal input[type="date"]::-webkit-datetime-edit {
+    color: #000;
+    -webkit-text-fill-color: #000;
+}
+#modal input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: 1;
+    filter: none;
+}
+#modal input::placeholder {
+    color: #333;
+    opacity: 1;
+}
+#modal output:not(:empty) {
+    background: #e9e3d7;
+    color: #000;
+    border: 1px solid #ccc6bc;
+    border-radius: 6px;
+}
+</style>
+<script>
+const data=[['Мужская стрижка',60,1800],['Оформление бороды',30,1000],['Стрижка и борода',90,2500]]
+data.forEach(([name,min,price],j)=>{
+prices.insertAdjacentHTML('beforeend','<article><b>'+name+'</b>'+min+' мин · '+price+' ₽ <button aria-label="Выбрать '+name+'" onclick="book('+j+')">Выбрать ↗</button></article>')
+service.add(new Option(name+' · '+price+' ₽',j))})
+const clock=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0')
+function now(){return new Date(Date.now()+10800000)}
+function free(n,len,cut){
+ const busy=[[660+n%3*30,720+n%3*30],[810+n%2*60,900+n%2*60],[1020+n%4*30,1080+n%4*30]]
+ let a=[]
+ for(let t=600;t+len<=1260;t+=30)if(t>cut&&!busy.some(([x,y])=>t<y&&t+len>x))a.push(t)
+ return a
+}
+function refresh(){
+ let d=now(),today=d.toISOString().slice(0,10)
+ day.min=today
+ days.replaceChildren();result.textContent=''
+ const len=data[service.value][1]
+ for(const k of (day.value>today?[0,1,day.value]:[0,1])){
+ let date=typeof k==='string'?new Date(k):new Date(+d+k*86400000),iso=date.toISOString().slice(0,10)
+ if(typeof k==='string'&&iso===new Date(+d+86400000).toISOString().slice(0,10))continue
+ let title=date.toLocaleDateString('ru-RU',{timeZone:'UTC',day:'numeric',month:'long'})
+ let h=document.createElement('h3'),row=document.createElement('div')
+ h.textContent=(k===0?'Сегодня, ':k===1?'Завтра, ':'')+title
+ row.className='times';days.append(h,row)
+ for(let t of free(Math.floor(+date/86400000),len,k===0?d.getUTCHours()*60+d.getUTCMinutes():-1)){
+ let b=document.createElement('button');b.type='button';b.textContent=clock(t);b.setAttribute('aria-pressed','false')
+ b.onclick=()=>{
+ if(Date.parse(iso)+t*60000<=+now()){refresh();return}
+ days.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
+ result.textContent=title+' · '+clock(t)+'–'+clock(t+len)+' · '+data[service.value][2]+' ₽ · Демо'
+ };row.append(b)}
+ if(!row.children.length)row.textContent='Свободных окон нет'
+ }}
+function book(j){service.value=j;day.value='';day.parentElement.open=false;refresh();modal.showModal();modal.scrollTop=0}
+service.onchange=refresh;day.onchange=()=>{refresh();if(day.value)days.lastElementChild.scrollIntoView({block:'nearest'})}
+booking.onsubmit=e=>e.preventDefault()
+</script></html>
